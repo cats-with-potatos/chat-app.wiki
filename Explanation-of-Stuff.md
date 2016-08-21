@@ -16,6 +16,9 @@ Directives are encapsulated components / widgets.
 ### abc-service.js
 Services handle the business logic of the front-end. It also calls the server backend, handling REST communication, etc. Services are SINGLETONS.
 
+### assets/index.html
+The page that loads Angular. All other pages are inserted into this page by Angular.  
+
 ### bower
 Used to manage front-end packages. Files in `bower_components` are automatically concatenated into the application's source code, so you don't have to manually include the `.js` files. You will still need to add the angular modules as dependencies to the `app.js` file if it is an angular plugin.
 
