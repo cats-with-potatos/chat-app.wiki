@@ -8,6 +8,17 @@ Here you can find documentation on the frontend and backend.
 
 ### Routes
 
+General Rules for the backend Api: 
+
+- POST requests use application/x-www-form-urlencoded
+- All requests that are successful will return a http status of 2**
+- All requests that respond with an error because of the user will return a http status of 4**
+- All requests that failed because of the server will return a http status of 5**
+- Error responses will typically be: ```{"response": "error", "errorType":error_type}```
+- Successful responses that don't response with data will typically look like ```{"response": "success"}```
+- Successful responses that do return data will typically look like ```{"response": "success", "data": my_data}```
+
+
     /signup
 
 This route is used for users to signup an account for the chat app. They will also be delivered a jwt token if the signup was successful.
@@ -17,4 +28,29 @@ This route is used for users to signup an account for the chat app. They will al
 **Encoding** application/x-www-form-urlencoded
 
 **Parameters**
+
+```username``` - This is the username the user desires to have
+```password``` - This is the password that the user desires to have
+```validationPassword``` - This is the validation of the password, it should obviously by identical to password.
+
+**Responses**
+
+```{"response":"success", "data": {"jwt": my_jwt}}``` - Successful response with Json Web Token
+
+```{"response":"error", "errorType": "serverError"}``` - There was an error with the server e.g. db query failed.
+
+```{"response": "error", "errorType": "paramUndefined"}``` - Either the ```username``` or ```password``` were undefined
+
+```{"response": "error", "errorType": "whitespace"}``` - The user inputted nothing (including white space) for the ```username``` and ```password```.
+
+```{"response": "error", "errorType": "tooLong"}``` - If the length of the ```username``` and the ```password``` is over 30
+
+```{"response": "error", "errorType": "badUsername"}``` - If ```username``` does not match regex pattern.
+
+```{"response": "error" "errorType": "badPassword" }``` - If ```password``` will not match regex pattern
+
+
+```{"response": "error",  "errorType": "passNoMatch"} - If ```password``` does not match ```validationPassword```
+
+
 
