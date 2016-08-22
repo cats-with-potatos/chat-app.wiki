@@ -19,7 +19,7 @@ General Rules for the backend Api:
 - Successful responses that do return data will typically look like ```{"response": "success", "data": my_data}```
 
 
-/signup
+``` /signup ```
 
 This route is used for users to signup an account for the chat app. They will also be delivered a jwt token if the signup was successful.
 
