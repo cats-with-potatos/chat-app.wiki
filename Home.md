@@ -21,7 +21,7 @@ General Rules for the backend Api:
 
 ``` /signup ```
 
-This route is used for users to signup an account for the chat app. They will also be delivered a jwt token if the signup was successful.
+This route is used for users to signup an account for the chat app. They will also be delivered a jwt token if the signup was successful. This cookie is named auth and will last 1 week.
 
 **Type:** POST
 
@@ -35,7 +35,7 @@ This route is used for users to signup an account for the chat app. They will al
 
 **Responses**
 
-```{"response":"success"}``` - Successful response if nothing is wrong. An auth cookie will also be created containing the jwt.
+```{"response":"success"}``` - Successful response if nothing is wrong. An cookie named ```auth``` will also be created containing the jwt.
 
 ```{"response":"error", "errorType": "serverError"}``` - There was an error with the server e.g. db query failed.
 
@@ -51,6 +51,34 @@ This route is used for users to signup an account for the chat app. They will al
 
 
 ```{"response": "error",  "errorType": "passNoMatch"} - If ```password``` does not match ```validationPassword```
+
+
+```/signin```
+
+This route is used for users to sign into an already made account.They will retrieve a JSON Web Token if the authentication was successful.
+
+**TYPE** POST
+
+**Encoding** application/x-www-form-urlencoded
+
+**Parameters
+
+```username``` - The users username
+```password``` - The users password
+
+
+**Responses**
+
+```{"response": "success"}``` - This implies that the response was successful. A Json Web token will also be present as a cookie named ```auth```.
+
+```{"response": "error", "errorType": "serverError"}``` - This implies that something wrong happened on the server. For example a failed db query.
+
+```{"response": "error", "errorType": "wrongCred"}``` - This implies that the users credentials were incorrect 
+
+
+
+
+
 
 
 
