@@ -6,8 +6,6 @@ Here you can find documentation on the frontend and backend.
 
 # Backend
 
-### Routes
-
 General Rules for the backend Api: 
 
 - POST requests use application/x-www-form-urlencoded
@@ -18,6 +16,9 @@ General Rules for the backend Api:
 - Successful responses that don't response with data will typically look like ```{"response": "success"}```
 - Successful responses that do return data will typically look like ```{"response": "success", "data": my_data}```
 
+### Routes
+
+---
 
 ``` /signup ```
 
@@ -52,6 +53,7 @@ This route is used for users to signup an account for the chat app. They will al
 
 ```{"response": "error",  "errorType": "passNoMatch"} - If ```password``` does not match ```validationPassword```
 
+---
 
 ```/signin```
 
