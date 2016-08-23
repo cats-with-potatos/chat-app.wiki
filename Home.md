@@ -51,7 +51,7 @@ This route is used for users to signup an account for the chat app. They will al
 ```{"response": "error" "errorType": "badPassword" }``` - If ```password``` will not match regex pattern
 
 
-```{"response": "error",  "errorType": "passNoMatch"} - If ```password``` does not match ```validationPassword```
+```{"response": "error",  "errorType": "passNoMatch"}``` - If ```password``` does not match ```validationPassword```
 
 ---
 
