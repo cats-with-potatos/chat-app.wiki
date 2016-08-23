@@ -30,9 +30,11 @@ This route is used for users to signup an account for the chat app. They will al
 
 **Parameters**
 
-```username``` - This is the username the user desires to have
-```password``` - This is the password that the user desires to have
-```validationPassword``` - This is the validation of the password, it should obviously by identical to password.
+- ```username``` - This is the username the user desires to have
+
+- ```password``` - This is the password that the user desires to have
+
+- ```validationPassword``` - This is the validation of the password, it should obviously by identical to password.
 
 **Responses**
 
@@ -65,8 +67,9 @@ This route is used for users to sign into an already made account.They will retr
 
 **Parameters
 
-```username``` - The users username
-```password``` - The users password
+- ```username``` - The users username
+
+- ```password``` - The users password
 
 
 **Responses**
