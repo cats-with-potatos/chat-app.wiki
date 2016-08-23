@@ -53,7 +53,7 @@ This route is used for users to signup an account for the chat app. They will al
 
 ```{"response": "error",  "errorType": "passNoMatch"}``` - If ```password``` does not match ```validationPassword```
 
----
+
 
 ```/signin```
 
