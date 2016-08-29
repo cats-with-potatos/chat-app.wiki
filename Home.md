@@ -66,7 +66,7 @@ This route is used for users to sign into an already made account.They will retr
 
 **Encoding** application/x-www-form-urlencoded
 
-**Parameters
+**Parameters**
 
 - ```username``` - The users username
 
