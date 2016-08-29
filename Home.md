@@ -41,20 +41,20 @@ This route is used for users to signup an account for the chat app. They will al
 
 ```{"response":"success"}``` - Successful response if nothing is wrong. An cookie named ```auth``` will also be created containing the jwt.
 
-```{"response":"error", "data": ["serverError"]}``` - There was an error with the server e.g. db query failed.
+```{"response":"error", "data": ["serverError", ...]}``` - There was an error with the server e.g. db query failed.
 
-```{"response": "error", "data": ["paramUndefined"]}``` - Either the ```username``` or ```password``` were undefined
+```{"response": "error", "data": ["paramUndefined", ...]}``` - Either the ```username``` or ```password``` were undefined
 
-```{"response": "error", "data": ["whitespace"]}``` - The user inputted nothing (including white space) for the ```username``` and ```password```.
+```{"response": "error", "data": ["whitespace", ...]}``` - The user inputted nothing (including white space) for the ```username``` and ```password```.
 
-```{"response": "error", "data": ["tooLong"]}``` - If the length of the ```username``` and the ```password``` is over 30
+```{"response": "error", "data": ["tooLong", ...]}``` - If the length of the ```username``` and the ```password``` is over 30
 
-```{"response": "error", "errorType": ["badUsername"]}``` - If ```username``` does not match regex pattern.
+```{"response": "error", "errorType": ["badUsername", ...]}``` - If ```username``` does not match regex pattern.
 
-```{"response": "error" "errorType": ["badPassword"] }``` - If ```password``` will not match regex pattern
+```{"response": "error" "errorType": ["badPassword", ...] }``` - If ```password``` will not match regex pattern
 
 
-```{"response": "error",  "errorType": ["passNoMatch"]}``` - If ```password``` does not match ```validationPassword```
+```{"response": "error",  "errorType": ["passNoMatch", ...]}``` - If ```password``` does not match ```validationPassword```
 
 ---
 
@@ -100,16 +100,27 @@ This route is used to get all the messages from a specific channel.
 
 ```{
      "response": "success",
+
      "data": [
+
        {
+
          "message_id": 1,
+
          "contents": "\"This is the contents of the messages\"",
+
          "user_id": 1,
+
          "username": "usersUsername",
+
          "chan_id": 1,
+
          "chan_name": "general"
+
        }, ...
+
      ]
+
     }```
 
 
