@@ -100,28 +100,17 @@ This route is used to get all the messages from a specific channel.
 
 ``` {
      "response": "success",
-
      "data": [
-
        {
-
          "message_id": 1,
-
          "contents": "\"This is the contents of the messages\"",
-
          "user_id": 1,
-
          "username": "usersUsername",
-
          "chan_id": 1,
-
          "chan_name": "general"
-
        }, ...
-
      ]
-
-    }```
+    } ```
 
 
 
