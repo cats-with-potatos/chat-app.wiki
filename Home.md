@@ -98,7 +98,7 @@ This route is used to get all the messages from a specific channel.
 
 **Responses**
 
-```{
+``` {
      "response": "success",
 
      "data": [
