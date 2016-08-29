@@ -83,7 +83,34 @@ This route is used for users to sign into an already made account.They will retr
 
 
 
+---
 
+``` /getChannelMessages ```
+
+
+This route is used to get all the messages from a specific channel. 
+
+**TYPE** GET
+
+**Parameters**
+
+- ```channelId``` - The channelId from where the messages will be retrieved from
+
+**Responses**
+
+```{
+     "response": "success",
+     "data": [
+       {
+         "message_id": 1,
+         "contents": "\"This is the contents of the messages\"",
+         "user_id": 1,
+         "username": "usersUsername",
+         "chan_id": 1,
+         "chan_name": "general"
+       }, ...
+     ]
+    }```
 
 
 
