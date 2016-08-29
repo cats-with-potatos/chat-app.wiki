@@ -12,12 +12,13 @@ General Rules for the backend Api:
 - All requests that are successful will return a http status of 2**
 - All requests that respond with an error because of the user will return a http status of 4**
 - All requests that failed because of the server will return a http status of 5**
-- Error responses will typically be: ```{"response": "error", "errorType":error_type}```
+- Error responses will typically be: ```{"response": "error", "errorType":error_type}``` or ```{"response": "error", "data": [error_1, error_2, error_3, error_4]}```
 - Successful responses that don't response with data will typically look like ```{"response": "success"}```
 - Successful responses that do return data will typically look like ```{"response": "success", "data": my_data}```
+- All authenticated routes will need to include the `Authorization` header with the format: `Bearer TOKEN_HERE` for example: `"Authorization": "Bearer" + token`
+
 
 ### Routes
-
 ---
 
 ``` /signup ```
@@ -40,20 +41,20 @@ This route is used for users to signup an account for the chat app. They will al
 
 ```{"response":"success"}``` - Successful response if nothing is wrong. An cookie named ```auth``` will also be created containing the jwt.
 
-```{"response":"error", "errorType": "serverError"}``` - There was an error with the server e.g. db query failed.
+```{"response":"error", "data": ["serverError"]}``` - There was an error with the server e.g. db query failed.
 
-```{"response": "error", "errorType": "paramUndefined"}``` - Either the ```username``` or ```password``` were undefined
+```{"response": "error", "data": ["paramUndefined"]}``` - Either the ```username``` or ```password``` were undefined
 
-```{"response": "error", "errorType": "whitespace"}``` - The user inputted nothing (including white space) for the ```username``` and ```password```.
+```{"response": "error", "data": ["whitespace"]}``` - The user inputted nothing (including white space) for the ```username``` and ```password```.
 
-```{"response": "error", "errorType": "tooLong"}``` - If the length of the ```username``` and the ```password``` is over 30
+```{"response": "error", "data": ["tooLong"]}``` - If the length of the ```username``` and the ```password``` is over 30
 
-```{"response": "error", "errorType": "badUsername"}``` - If ```username``` does not match regex pattern.
+```{"response": "error", "errorType": ["badUsername"]}``` - If ```username``` does not match regex pattern.
 
-```{"response": "error" "errorType": "badPassword" }``` - If ```password``` will not match regex pattern
+```{"response": "error" "errorType": ["badPassword"] }``` - If ```password``` will not match regex pattern
 
 
-```{"response": "error",  "errorType": "passNoMatch"}``` - If ```password``` does not match ```validationPassword```
+```{"response": "error",  "errorType": ["passNoMatch"]}``` - If ```password``` does not match ```validationPassword```
 
 ---
 
