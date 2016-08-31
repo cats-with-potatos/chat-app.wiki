@@ -16,7 +16,7 @@ General Rules for the backend Api:
 - Successful responses that don't response with data will typically look like ```{"response": "success"}```
 - Successful responses that do return data will typically look like ```{"response": "success", "data": my_data}```
 - All authenticated routes will need to include the `Authorization` header with the format: `Bearer TOKEN_HERE` for example: `"Authorization": "Bearer" + token`. Routes below will show if they require Authorization or not.
-
+- A ```...``` in the response for a route represents that there may be potentially more values
 
 ### Routes
 ---
@@ -149,6 +149,34 @@ This route is used to get all the messages from a specific channel.
 
 ```{"response": "error", "errorType": "notInChannel"}``` -  The authenticated user is not in the present in the channel.
 
+---
+
+```/createNewChannel```
+
+
+**Type:** POST
+
+**Encoding** application/x-www-form-urlencoded
+
+**Authentication** True
+
+**Parameters**
+
+- ```channelName``` - Then name of the channel to insert into the channel table
+
+**Responses**
+
+```{"response": "success"}``` - The channel has successfully been created.
+
+```{"response": "error", "data": ["serverError"]}```  - There is a server error
+
+```{"response": "error", "data": ["paramUndefined"]}``` - The ```channelName``` is not present in the request body.
+
+```{"response": "error", "data": ["tooLong", ...]}``` - This indicates that the ```channelName``` is too long.
+
+```{"response": "error", "data": ["badName", ...]}``` - The ```channelName``` does not just contain a-z, A-Z, 0-9 and hyphens and underscores.
+
+```{"response": "error", "data": ["channelExists"]}``` - This indicates that the channel already exists.
 
 
 
