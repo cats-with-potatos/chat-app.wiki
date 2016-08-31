@@ -15,7 +15,7 @@ General Rules for the backend Api:
 - Error responses will typically be: ```{"response": "error", "errorType":error_type}``` or ```{"response": "error", "data": [error_1, error_2, error_3, error_4]}```
 - Successful responses that don't response with data will typically look like ```{"response": "success"}```
 - Successful responses that do return data will typically look like ```{"response": "success", "data": my_data}```
-- All authenticated routes will need to include the `Authorization` header with the format: `Bearer TOKEN_HERE` for example: `"Authorization": "Bearer" + token`
+- All authenticated routes will need to include the `Authorization` header with the format: `Bearer TOKEN_HERE` for example: `"Authorization": "Bearer" + token`. Routes below will show if they require Authorization or not.
 
 
 ### Routes
@@ -28,6 +28,7 @@ This route is used for users to signup an account for the chat app. They will al
 **Type:** POST
 
 **Encoding** application/x-www-form-urlencoded
+
 
 **Parameters**
 
@@ -73,6 +74,8 @@ This route is used for users to sign into an already made account.They will retr
 - ```password``` - The users password
 
 
+
+
 **Responses**
 
 ```{"response": "success"}``` - This implies that the response was successful. A Json Web token will also be present as a cookie named ```auth```.
@@ -91,6 +94,8 @@ This route is used for users to sign into an already made account.They will retr
 This route is used to get all the messages from a specific channel. 
 
 **TYPE** GET
+
+**Authentication** True
 
 **Parameters**
 
@@ -122,6 +127,31 @@ This route is used to get all the messages from a specific channel.
 
 
 
-``` / ```
+``` /sendChatMessage ```
+
+**Type:** POST
+
+**Encoding** application/x-www-form-urlencoded
+
+**Authentication** True
+
+**Parameters**
+
+- ```channelId``` - The channelId to get insert the message into 
+- ```message``` - The message that gets inserted into the database
+
+**Responses**
+
+```{"response": "success"}``` - Signifies that the request was successful and has been inserted into the database.
+
+```{"response": "error", "errorType": "serverError"}``` - There was an error with the server
+
+
+```{"response": "error", "errorType": "notInChannel"}``` -  The authenticated user is not in the present in the channel.
+
+
+
+
+
 
 
