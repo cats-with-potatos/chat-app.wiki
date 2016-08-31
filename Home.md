@@ -151,7 +151,7 @@ This route is used to get all the messages from a specific channel.
 
 ---
 
-```/createNewChannel```
+``` /createNewChannel ```
 
 
 **Type:** POST
