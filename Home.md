@@ -112,6 +112,16 @@ This route is used to get all the messages from a specific channel.
      ]
     } ```
 
+```{"response": "error", "errorType": "paramError"}``` - The request does not contain the ```channelId``` parameter or it is not a number.
 
+```{"response": "error", "errorType": "notInChannel"}``` - The authenticated user is not in the channel.
+
+```{"response": "error", "errorType": "serverError"}``` - There was an error with the server
+
+---
+
+
+
+``` / ```
 
 
