@@ -179,6 +179,16 @@ This route is used to get all the messages from a specific channel.
 ```{"response": "error", "data": ["channelExists"]}``` - This indicates that the channel already exists.
 
 
+``` /createNewChannel ```
+
+**TYPE** POST
+
+**Encoding** application/x-www-form-urlencoded
+
+**Authentication** True
+
+**Parameters**
+
 
 
 
