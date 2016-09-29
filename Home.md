@@ -30,7 +30,6 @@ General Rules for the backend Api:
 
 #### Chat Routes
 
-- [/getAllMessages](#getallmessages)
 - [/getChannelMessages](#getchannelmessages)
 - [/getInitialUsersTyping](#getinitialuserstyping)
 - [/sendChatMessage](#sendchatmessage)
