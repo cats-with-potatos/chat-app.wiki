@@ -19,7 +19,7 @@ General Rules for the backend Api:
 - All authenticated routes will need to include the `Authorization` header with the format: `Bearer TOKEN_HERE` for example: `"Authorization": "Bearer" + token`. Routes below will show if they require Authorization or not.
 - A ```...``` in the response for a route represents that there may be potentially more values
 
-1. [Implementation](#implementation)
+ [Implementation](#implementation)
 1. [Contributing](#contributing)
 1. [License](#license)
 
