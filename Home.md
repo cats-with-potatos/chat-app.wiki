@@ -384,8 +384,15 @@ This route gets all the channels from the database.
 ```
 {
   "response": "success",
+  "data": [
+    {
+      "chan_id": 3,
+      "chan_name": "myChannelName"
+    }, ...
+  ]
 }
 ```
+
 
 ```
 {
