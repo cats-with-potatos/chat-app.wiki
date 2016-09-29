@@ -23,8 +23,8 @@ General Rules for the backend Api:
 
 
 #### Auth Routes
-- [/signup](#signup)(#signup)
-- [/signin](#signin)(#signin)
+- [/signup](#signup)
+- [/signin](#signin)
 - [/checkUserLoggedIn](#checkuserloggedin)
 
 
@@ -185,12 +185,38 @@ This route is used to get all the messages from a specific channel.
 
 ---
 
+##getInitialUsersTyping
+
+**Url** ``` /api/getInitialUsersTyping ```
+
+This route gets all the initial users that are currently typing
+**Type** GET
+
+**Authentication** True
+
+**Parameters** 
+
+- ```channelId``` - This will be added later since right now, we only have one channel.
+
+**Responses**
+
+```
+{
+  "response": "success",
+  "data":[
+    "Username1",
+    "Username2", 
+  ]
+}
+
+
+---
 
 ## sendChatMessage
 
 **Url** ``` /sendChatMessage ```
 
-**Type:** POST
+**Type** POST
 
 **Encoding** application/x-www-form-urlencoded
 
