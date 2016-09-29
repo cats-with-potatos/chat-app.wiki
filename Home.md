@@ -189,7 +189,8 @@ This route is used to get all the messages from a specific channel.
 
 **Url** ``` /api/getInitialUsersTyping ```
 
-This route gets all the initial users that are currently typing
+This route gets all the initial users that are currently typing.
+
 **Type** GET
 
 **Authentication** True
@@ -208,13 +209,22 @@ This route gets all the initial users that are currently typing
     "Username2", 
   ]
 }
+```
 
+```
+{
+  "response": "error",
+  "errorType": "serverError", 
+}
+```
 
 ---
 
 ## sendChatMessage
 
-**Url** ``` /sendChatMessage ```
+**Url** ``` /api/sendChatMessage ```
+
+This route handles the logic that inserts the chat message into the database. 
 
 **Type** POST
 
@@ -238,11 +248,101 @@ This route gets all the initial users that are currently typing
 
 ---
 
+## sendUserIsTyping
+
+**Url** ``` /api/sendUserIsTyping ```
+
+This route is called if the user was not typing and then started typing. 
+
+**Type** POST
+
+**Encoding** application/x-www-form-urlencoded
+
+**Authentication** True
+
+**Parameters** No Parameters
+
+**Responses**
+
+```
+{
+  "response": "success",
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "alreadyTyping",
+}
+```
+
+```
+{
+ "response": "error",
+ "errorType": "userDoesNotExist",
+}
+```
+
+```
+  "response": "error",
+  "errorType": "serverError",
+```
+
+---
+
+## sendUserStoppedTyping
+
+**Url** ``` /api/sendUserStoppedTyping ```
+
+This route gets called when the user was typing but then either exits out of the /messages page or the text input is blank. 
+
+**Type** POST
+
+**Encoding** application/x-www-form-urlencoded
+
+**Authentication** True
+
+**Parameters** No Parameters
+
+**Responses**
+
+```
+{
+  "response": "success",
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "alreadyNotTyping",
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "serverError",
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "userDoesNotExist"
+}
+```
+
+---
+
 ## createNewChannel
 
-**Url** ``` /createNewChannel ```
+**Url** ``` /api/createNewChannel ```
 
-**Type:** POST
+This route handles the logic of creating a new channel.
+
+**Type** POST
 
 **Encoding** application/x-www-form-urlencoded
 
@@ -265,6 +365,79 @@ This route gets all the initial users that are currently typing
 ```{"response": "error", "data": ["badName", ...]}``` - The ```channelName``` does not just contain a-z, A-Z, 0-9 and hyphens and underscores.
 
 ```{"response": "error", "data": ["channelExists"]}``` - This indicates that the channel already exists.
+
+---
+
+## getAllChannels
+
+**Url** ``` /api/getAllChannels ```
+
+This route gets all the channels from the database. 
+
+**Type** GET
+
+**Authentication** True
+
+**Parameters** No Parameters
+
+**Responses**
+
+```
+{
+  "response": "success",
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "serverError",
+}
+```
+
+## checkUserInChannel
+
+**Url** ``` /api/checkUserInChannel ```
+
+This route checks if the user is in the channel.
+
+**Type** GET
+
+**Authentication** True
+
+**Parameters**
+
+- ```channelId``` - The name of the channel to check the user in
+
+**Responses**
+
+```
+{
+  "response": "success",
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "paramError"
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "notInChannel"
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "serverError"
+}
+```
+
 
 
 
