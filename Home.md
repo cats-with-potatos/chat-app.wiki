@@ -25,14 +25,27 @@ General Rules for the backend Api:
 #### Auth Routes
 - [/signup](#signup)
 - [/signin](#signin)
+- [/checkUserLoggedIn](#checkuserloggedin)
+
 
 #### Chat Routes
 
+- [/getAllMessages](#getallmessages)
+- [/getChannelMessages](#getchannelmessages)
+- [/getInitialUsersTyping](#getinitialuserstyping)
+- [/sendChatMessage](#sendchatmessage)
+- [/sendUserIsTyping](#senduseristyping)
+- [/sendUserStoppedTyping](#senduserstoppedtyping)
 
 #### Channel Routes
-- [/getChannelMessages](#getchannelmessages)
-- [/createNewChannel](#createnewchannel)
 
+- [/createNewChannel](#createnewchannel)
+- [/getAllChannels](#getallchannels)
+- [/checkUserInChannel](#checkuserinchannel)
+
+#### Other Routes
+
+- [404 Route] (#404 route)
 
 ---
 
