@@ -32,7 +32,7 @@ General Rules for the backend Api:
 #### Channel Routes
 - [/getChannelMessages](#getchannelmessages)
 - [/createNewChannel](#createnewchannel)
-- 
+
 
 ---
 
