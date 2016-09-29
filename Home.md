@@ -19,20 +19,23 @@ General Rules for the backend Api:
 - All authenticated routes will need to include the `Authorization` header with the format: `Bearer TOKEN_HERE` for example: `"Authorization": "Bearer" + token`. Routes below will show if they require Authorization or not.
 - A ```...``` in the response for a route represents that there may be potentially more values
 
- [Implementation](#implementation)
-1. [Contributing](#contributing)
-1. [License](#license)
+
 
 
 ## Implementation
 
  Routes
 
-- [/Signup](#signup)
+- [/signup](#signup)
+- [/signin](#signin)
+- [/getChannelMessages](#getchannelmessages)
+- [/createNewChannel](#createnewchannel)
 
 ---
 
 ## Signup
+
+**Url** ```/api/signup```
 
 This route is used for users to signup an account for the chat app. They will also be delivered a jwt token if the signup was successful. This cookie is named auth and will last 1 week.
 
@@ -70,7 +73,9 @@ This route is used for users to signup an account for the chat app. They will al
 
 ---
 
-``` /signin ```
+## Signin
+
+**Url** ```/api/signin```
 
 This route is used for users to sign into an already made account.They will retrieve a JSON Web Token if the authentication was successful.
 
@@ -99,7 +104,10 @@ This route is used for users to sign into an already made account.They will retr
 
 ---
 
-``` /getChannelMessages ```
+## getChannelMessages
+
+
+**Url** ``` /api/getChannelMessages ```
 
 
 This route is used to get all the messages from a specific channel. 
@@ -137,8 +145,9 @@ This route is used to get all the messages from a specific channel.
 ---
 
 
+## sendChatMessage
 
-``` /sendChatMessage ```
+**Url** ``` /sendChatMessage ```
 
 **Type:** POST
 
@@ -162,8 +171,9 @@ This route is used to get all the messages from a specific channel.
 
 ---
 
-``` /createNewChannel ```
+## createNewChannel
 
+**Url** ``` /createNewChannel ```
 
 **Type:** POST
 
