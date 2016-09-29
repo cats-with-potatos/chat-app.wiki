@@ -17,19 +17,22 @@ General Rules for the backend Api:
 - Successful responses that don't response with data will typically look like ```{"response": "success"}```
 - Successful responses that do return data will typically look like ```{"response": "success", "data": my_data}```
 - All authenticated routes will need to include the `Authorization` header with the format: `Bearer TOKEN_HERE` for example: `"Authorization": "Bearer" + token`. Routes below will show if they require Authorization or not.
-- A ```...``` in the response for a route represents that there may be potentially more values
+- A ```...``` in the response for a route represents that there may be potentially more values.
+
+##Routes
 
 
-
-
-## Implementation
-
- Routes
-
+#### Auth Routes
 - [/signup](#signup)
 - [/signin](#signin)
+
+#### Chat Routes
+
+
+#### Channel Routes
 - [/getChannelMessages](#getchannelmessages)
 - [/createNewChannel](#createnewchannel)
+- 
 
 ---
 
