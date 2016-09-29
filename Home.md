@@ -23,8 +23,8 @@ General Rules for the backend Api:
 
 
 #### Auth Routes
-- [/signup](#signup)
-- [/signin](#signin)
+- [/signup](#signup)(#signup)
+- [/signin](#signin)(#signin)
 - [/checkUserLoggedIn](#checkuserloggedin)
 
 
@@ -116,7 +116,32 @@ This route is used for users to sign into an already made account.They will retr
 
 ```{"response": "error", "errorType": "wrongCred"}``` - This implies that the users credentials were incorrect 
 
+## checkUserLoggedIn
 
+*Url* ``` /api/checkUserLoggedIn ```
+
+This route checks if the user is logged in. If they are, then it returns user data.
+
+**Type** GET
+
+**Authentication** True
+
+**Parameters** No Parameters
+
+**Responses**
+
+```
+{
+  "response": "success",
+  "data": {
+    "username": "testing",
+    "id": 31,
+    "iat": 1475042023,
+    "exp": 1475646823
+
+  }
+}
+```
 
 ---
 
