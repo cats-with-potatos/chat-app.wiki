@@ -9,6 +9,7 @@ Here you can find documentation on the frontend and backend.
 General Rules for the backend Api: 
 
 - POST requests use application/x-www-form-urlencoded
+- All api requests will be prefixed with /api
 - All requests that are successful will return a http status of 2**
 - All requests that respond with an error because of the user will return a http status of 4**
 - All requests that failed because of the server will return a http status of 5**
@@ -19,6 +20,9 @@ General Rules for the backend Api:
 - A ```...``` in the response for a route represents that there may be potentially more values
 
 ### Routes
+
+- ``` [/signup](``` /signup ```)  ```
+
 ---
 
 ``` /signup ```
