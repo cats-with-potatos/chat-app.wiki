@@ -21,11 +21,11 @@ General Rules for the backend Api:
 
 ### Routes
 
-- ``` [/signup](``` /signup ```)  ```
+- ``` [/signup](#/signup)  ```
 
 ---
 
-``` /signup ```
+#/signup
 
 This route is used for users to signup an account for the chat app. They will also be delivered a jwt token if the signup was successful. This cookie is named auth and will last 1 week.
 
