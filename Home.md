@@ -21,7 +21,7 @@ General Rules for the backend Api:
 
 ### Routes
 
-- ``` [/signup](#/signup)  ```
+- [/signup](#/signup)
 
 ---
 
