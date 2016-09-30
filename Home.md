@@ -245,6 +245,9 @@ This route handles the logic that inserts the chat message into the database.
 
 ```{"response": "error", "errorType": "notInChannel"}``` -  The authenticated user is not in the present in the channel.
 
+```{"response": "error", "errorType": "paramError"}``` - An unexpected parameter has appeared. You can most likely ignore this.
+
+```{"response": "error", "errorType": "messageTooLong"}``` - The sent message was too long.
 ---
 
 ## sendUserIsTyping
