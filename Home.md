@@ -35,6 +35,8 @@ General Rules for the backend Api:
 - [/sendChatMessage](#sendchatmessage)
 - [/sendUserIsTyping](#senduseristyping)
 - [/sendUserStoppedTyping](#senduserstoppedtyping)
+- [/deleteMessage](#deletemessage)
+- [/updateMessage](#updatemessage)
 
 #### Channel Routes
 
@@ -333,6 +335,92 @@ This route gets called when the user was typing but then either exits out of the
 {
   "response": "error",
   "errorType": "userDoesNotExist"
+}
+```
+
+---
+
+## deleteMessage
+
+**Url** ``` /api/deleteMessage ```
+
+This route handles the deletion of messages.
+
+**Type** DELETE
+
+**Authentication** True
+
+**Parameters**
+
+- ```messageId``` - The messageId of the current message you want to delete
+- ```channelId``` - The channelId that the message is in
+
+**Responses**
+
+```
+{
+  "response": "success",
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "serverError",
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "paramError"
+}
+```
+
+---
+
+## updateMessage
+
+**Url** ```/api/updateMessage```
+
+This routes handles the updating of a specific message.
+
+**Type** PUT
+
+**Authentication** True
+
+**Parameters**
+
+- ```messageId``` - The id of the message to update
+- ```channelId``` - the id of the channel that the message is in
+- ```contents``` - The new contents of the message. This will need to be valid JSON e.g. "hello" not hello.
+
+**Responses**
+
+```
+{
+  "response": "success"
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "serverError",
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "paramError",
+}
+```
+
+```
+{
+  "response": "error",
+  "errorType": "messageTooLong",
 }
 ```
 
